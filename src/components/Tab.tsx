@@ -70,6 +70,10 @@ export function Tab({
           className={styles.fadeOverlay}
           animate={{ opacity: isCollapsedInactive ? 1 : 0 }}
           initial={false}
+          transition={{
+            layout: LAYOUT_TRANSITION,
+            opacity: { duration: 0.15, ease: 'linear' },
+          }}
         />
       )}
     </motion.div>
