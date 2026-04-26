@@ -1,0 +1,22 @@
+:root {
+  /* Colors */
+  --color-tab-bg: #ebebee;
+  --color-tab-bg-active: #ffffff;
+  --color-tab-bg-hover: #e3e3e6;
+  --color-tab-label: #4a4d5e;
+  --color-app-bg: #e8e8ea;
+  --color-app-surface: #f4f4f6;
+  --color-app-surface-border: #e8e8e9;
+  --color-button-active-bg: #1a1a2e;
+  --color-button-active-text: #ffffff;
+  --color-button-text: #4a4d5e;
+  --color-button-border: #c8c8cc;
+
+  /* Shadows */
+  --shadow-tab-active: #15182814 0px 1px 2px, #1518280a 0px 2px 6px;
+
+  /* Radii */
+  --radius-tab: 10px;
+  --radius-tab-bar: 16px;
+  --radius-button: 8px;
+}

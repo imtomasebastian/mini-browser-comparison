@@ -1,0 +1,60 @@
+# PROGRESS.md
+
+## Session 2026-04-25 (cont.)
+
+**Built this session:**
+
+- Migrated all styles to CSS Modules (one `.module.css` per component) + `src/tokens.css` for design tokens
+- Added Agentation annotation toolbar (`import.meta.env.DEV` guard)
+- Fixed global `box-sizing: border-box` reset (tab height was 56px instead of 36px)
+- Fixed per-tab `collapsedWidth` prop (Shopify=69px, G2=88px, previously all 88px)
+- Fixed `--tab-current-bg` CSS variable so FadeOverlay gradient matches bg across all states (default/hover/active)
+- Fixed active collapsed tab expanding to `auto` width (was stuck at `collapsedWidth`)
+- Fixed label `padding-right: 4px` (applies to both tabs)
+- Replaced placeholder icons with exact SVG paths extracted from Paper MCP
+
+**Current state:** TabBar is visually correct and matches Paper design — correct sizing, colors, icons, collapsed widths, and FadeOverlay behavior. CSS is clean (Modules + tokens, no inline hardcoding). All Agentation feedback addressed. Width transitions between variants still animate via `Reorder.Item`'s built-in `layout` prop — visible but timing/easing/behavior not yet intentionally tuned.
+
+**Up next:**
+
+- **Layout animations** — deliberately configure `layout` animation on Tab/TabBar for variant switches (width transitions, label fade, active tab expansion). Use `/grill-me` first per CLAUDE.md.
+- Add `AnimatePresence` for label exit (entering Minimized) and IconButton exit
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+
+## Session 2026-04-25
+
+**Built this session:**
+
+- `Tab` component — all visual states (Expanded/Collapsed/Minimized × Active/Inactive/Hover), FadeOverlay gradient for Collapsed-Inactive
+- `TabBar` component — `Reorder.Group` + `Reorder.Item` wrappers (drag-to-reorder foundation), owns tab order + active tab state
+- `icons.tsx` — placeholder SVGs for Shopify and G2 icons
+- `App.tsx` — variant switcher (3 buttons) + TabBar mounted for visual testing
+- Fixed `import type` for `TabVariant` (Vite isolatedModules requirement)
+
+**Current state:** TabBar with two tabs renders at localhost:3456. Variant switcher buttons switch between Expanded/Collapsed/Minimized and tab states update correctly. Icons are placeholder SVGs (not from Paper yet). No `WindowControls` or `IconButton` built yet.
+
+Width transitions between variants are animating — not explicitly configured, but `Reorder.Item` has `layout` built in (required for drag-reorder), which incidentally animates any layout change including tab width. The animations are visible but not correct yet and need tweaking (timing, easing, which properties animate).
+
+**Up next:**
+
+- **Fix/debug TabBar + Tabs first** — visually inspect against Paper design, fix any spacing/sizing/color issues
+- Replace placeholder icons with exact SVG paths extracted via Paper MCP
+- Add Framer Motion `layout` animations to Tab + TabBar (width transitions on variant change, tab swap on active change)
+- Add `AnimatePresence` for label exit (entering Minimized) and IconButton exit
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+
+## Session 2026-04-23
+
+**Built this session:**
+
+- Project scaffolding and Claude Code setup (CLAUDE.md, hooks, skills, Prettier)
+
+**Current state:** This is a fresh React 19 + Vite + TypeScript repo with nothing built yet beyond the default template. The project tooling is fully configured: Prettier format-on-edit hook, `/wrap` skill for session summaries, and CLAUDE.md documenting the build approach. No browser component code exists yet.
+
+**Up next:**
+
+- Extract first design from Paper using `/paper-extract`
