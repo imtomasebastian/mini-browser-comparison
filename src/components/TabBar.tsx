@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Reorder } from 'framer-motion'
 import { Tab } from './Tab'
 import type { TabVariant } from './Tab'
@@ -27,6 +27,49 @@ const INITIAL_TABS: TabData[] = [
   },
 ]
 
+interface DraggableTabProps {
+  tab: TabData
+  variant: TabVariant
+  activeTabId: string
+  onActivate: (id: string) => void
+}
+
+function DraggableTab({
+  tab,
+  variant,
+  activeTabId,
+  onActivate,
+}: DraggableTabProps) {
+  const isDragging = useRef(false)
+
+  return (
+    <Reorder.Item
+      as="div"
+      value={tab}
+      onDragStart={() => {
+        isDragging.current = true
+      }}
+      onDragEnd={() => {
+        setTimeout(() => {
+          isDragging.current = false
+        }, 0)
+      }}
+      transition={{ layout: { type: 'spring', stiffness: 400, damping: 35 } }}
+    >
+      <Tab
+        variant={variant}
+        active={tab.id === activeTabId}
+        icon={tab.icon}
+        label={tab.label}
+        collapsedWidth={tab.collapsedWidth}
+        onClick={() => {
+          if (!isDragging.current) onActivate(tab.id)
+        }}
+      />
+    </Reorder.Item>
+  )
+}
+
 interface TabBarProps {
   variant: TabVariant
 }
@@ -44,16 +87,13 @@ export function TabBar({ variant }: TabBarProps) {
       className={styles.tabBar}
     >
       {tabs.map((tab) => (
-        <Reorder.Item as="div" key={tab.id} value={tab}>
-          <Tab
-            variant={variant}
-            active={tab.id === activeTabId}
-            icon={tab.icon}
-            label={tab.label}
-            collapsedWidth={tab.collapsedWidth}
-            onClick={() => setActiveTabId(tab.id)}
-          />
-        </Reorder.Item>
+        <DraggableTab
+          key={tab.id}
+          tab={tab}
+          variant={variant}
+          activeTabId={activeTabId}
+          onActivate={setActiveTabId}
+        />
       ))}
     </Reorder.Group>
   )

@@ -7,11 +7,9 @@
   gap: 8px;
   height: 36px;
   padding: 10px 12px;
-  border-radius: var(--radius-tab);
   overflow: clip;
   position: relative;
   background-color: var(--color-tab-bg);
-  box-shadow: none;
   flex-shrink: 0;
   cursor: pointer;
   user-select: none;
@@ -21,10 +19,9 @@
 .tab.active {
   --tab-current-bg: var(--color-tab-bg-active);
   background-color: var(--color-tab-bg-active);
-  box-shadow: var(--shadow-tab-active);
 }
 
-.tab.hovered:not(.active) {
+.tab:hover:not(.active) {
   --tab-current-bg: var(--color-tab-bg-hover);
   background-color: var(--color-tab-bg-hover);
 }
@@ -64,8 +61,4 @@
   background-image: linear-gradient(90deg, transparent, var(--tab-current-bg));
   z-index: 0;
   pointer-events: none;
-}
-
-.fadeOverlay.visible {
-  opacity: 1;
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { motion } from 'framer-motion'
 import styles from './Tab.module.css'
 
 export type TabVariant = 'expanded' | 'collapsed' | 'minimized'
@@ -12,6 +12,15 @@ export interface TabProps {
   onClick?: () => void
 }
 
+const SHADOW_ACTIVE = '#15182814 0px 1px 2px, #1518280a 0px 2px 6px'
+const SHADOW_NONE =
+  '0px 0px 0px 0px rgba(21,24,40,0), 0px 0px 0px 0px rgba(21,24,40,0)'
+const LAYOUT_TRANSITION = {
+  type: 'spring',
+  stiffness: 400,
+  damping: 35,
+} as const
+
 export function Tab({
   variant,
   active,
@@ -20,8 +29,6 @@ export function Tab({
   collapsedWidth,
   onClick,
 }: TabProps) {
-  const [hovered, setHovered] = useState(false)
-
   const isMinimized = variant === 'minimized'
   const isCollapsedInactive = variant === 'collapsed' && !active
 
@@ -30,32 +37,41 @@ export function Tab({
   const tabClass = [
     styles.tab,
     active ? styles.active : '',
-    hovered ? styles.hovered : '',
     isMinimized ? styles.minimized : '',
   ]
     .filter(Boolean)
     .join(' ')
 
   return (
-    <div
+    <motion.div
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className={tabClass}
-      style={{ width }}
+      layout
+      style={{ width, borderRadius: 10 }}
+      animate={{ boxShadow: active ? SHADOW_ACTIVE : SHADOW_NONE }}
+      transition={{ layout: LAYOUT_TRANSITION }}
     >
-      <div className={styles.icon}>{icon}</div>
-
-      {!isMinimized && <span className={styles.label}>{label}</span>}
+      <motion.div layout className={styles.icon}>
+        {icon}
+      </motion.div>
 
       {!isMinimized && (
-        <div
+        <motion.span layout className={styles.label}>
+          {label}
+        </motion.span>
+      )}
+
+      {!isMinimized && (
+        <motion.div
           aria-hidden="true"
-          className={`${styles.fadeOverlay} ${isCollapsedInactive ? styles.visible : ''}`}
+          layout
+          className={styles.fadeOverlay}
+          animate={{ opacity: isCollapsedInactive ? 1 : 0 }}
+          initial={false}
         />
       )}
-    </div>
+    </motion.div>
   )
 }
