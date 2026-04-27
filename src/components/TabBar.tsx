@@ -5,6 +5,13 @@ import type { TabVariant } from './Tab'
 import { IconShopify, IconG2 } from './icons'
 import styles from './TabBar.module.css'
 
+// Controls position animation when tabs swap slots during reorder
+const REORDER_TRANSITION = {
+  type: 'spring',
+  stiffness: 900,
+  damping: 35,
+} as const
+
 interface TabData {
   id: string
   icon: React.ReactNode
@@ -54,7 +61,8 @@ function DraggableTab({
           isDragging.current = false
         }, 0)
       }}
-      transition={{ layout: { type: 'spring', stiffness: 400, damping: 35 } }}
+      transition={{ layout: REORDER_TRANSITION }}
+      dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
     >
       <Tab
         variant={variant}

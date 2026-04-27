@@ -1,5 +1,24 @@
 # PROGRESS.md
 
+## Session 2026-04-26
+
+**Built this session:**
+
+- Wired up Framer Motion `layout` animations on `Tab` — width transitions driven by `motion.div layout` on root, `border-radius` and `box-shadow` moved to `style`/`animate` props for correct distortion handling
+- `DraggableTab` component in `TabBar` — wraps `Reorder.Item` with an `isDragging` ref so drag-end no longer fires `onClick` and accidentally activates the dragged tab
+- Moved hover to pure CSS (`:hover` pseudo-class) — eliminated React hover state that was causing mid-animation layout re-measurements and child element glitches
+- FadeOverlay: synced its `layout` correction spring to match the parent Tab's spring (fixes right-edge drift during Active→Inactive Collapsed transition); added fast linear opacity transition (0.15s) separate from the width spring
+
+**Current state:** TabBar animations are working and bug-free. Expanding/collapsing/switching active tabs all animate correctly. Drag-to-reorder works without activating the dragged tab. FadeOverlay tracks the right edge throughout animations and fades quickly. Child elements (icon, label) move correctly without distortion. Springs are not yet intentionally tuned — all using the default `stiffness: 400, damping: 35` placeholder.
+
+**Up next:**
+
+- **Tune animation springs** — deliberately set separate springs for: tab width change, `Reorder.Item` drag-snap, FadeOverlay layout correction. Each likely needs different stiffness/damping.
+- **Minimized variant animation** — wire up `AnimatePresence` for label exit when entering Minimized; tune the minimize/restore transition
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+
 ## Session 2026-04-25 (cont.)
 
 **Built this session:**
