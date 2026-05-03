@@ -1,16 +1,9 @@
 import { useRef, useState } from 'react'
 import { Reorder } from 'framer-motion'
-import { Tab } from './Tab'
+import { Tab, LAYOUT_TRANSITION } from './Tab'
 import type { TabVariant } from './Tab'
 import { IconShopify, IconG2 } from './icons'
 import styles from './TabBar.module.css'
-
-// Controls position animation when tabs swap slots during reorder
-const REORDER_TRANSITION = {
-  type: 'spring',
-  stiffness: 900,
-  damping: 35,
-} as const
 
 interface TabData {
   id: string
@@ -61,7 +54,7 @@ function DraggableTab({
           isDragging.current = false
         }, 0)
       }}
-      transition={{ layout: REORDER_TRANSITION }}
+      transition={{ layout: LAYOUT_TRANSITION }}
       dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
     >
       <Tab

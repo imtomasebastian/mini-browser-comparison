@@ -1,5 +1,24 @@
 # PROGRESS.md
 
+## Session 2026-04-28
+
+**Built this session:**
+
+- Consolidated `REORDER_TRANSITION` and `LAYOUT_TRANSITION` into a single exported `LAYOUT_TRANSITION` constant — `Tab.tsx` exports it, `TabBar.tsx` imports it; coupling between Tab width and Reorder.Item position animation is intentional and kept
+- Added `dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}` to `Reorder.Item` for independent snap-back control on drag release
+- Investigated `layout="position"` on `Reorder.Item` to decouple springs — tried and reverted; coupling is by design
+
+**Current state:** TabBar animations work correctly with one shared spring (`stiffness: 400, damping: 35`). Springs are structurally clean but not yet tuned for feel. Architecture is ready for directional springs. Drag snap-back is independently controllable via `dragTransition`.
+
+**Up next:**
+
+- **Directional springs** — implement `prevVariant` ref + `getLayoutTransition(prev, current)` in `TabBar`, `activeTransition` as `useState`, thread computed transition as prop into `Tab`, add `onLayoutAnimationComplete` on `Tab`'s `motion.div` to reset to no-bounce reorder spring after each variant transition. Design goal: expand/collapse has bounce (underdamped), reorder has no bounce. ~35-45 lines. Reorder stays enabled in all states including minimized — the reset handles it.
+- **Minimized variant animation** — wire up `AnimatePresence` for label exit when entering Minimized
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+- **Intro animation (build last)** — separate intro shell component using real `Tab` components but plain divs instead of `Reorder`, driven by variant state chain with timeouts, `layout` animations for GPU performance; real `TabBar` mounts after with `initial={false}`
+
 ## Session 2026-04-26
 
 **Built this session:**

@@ -15,7 +15,7 @@ export interface TabProps {
 const SHADOW_ACTIVE = '#15182814 0px 1px 2px, #1518280a 0px 2px 6px'
 const SHADOW_NONE =
   '0px 0px 0px 0px rgba(21,24,40,0), 0px 0px 0px 0px rgba(21,24,40,0)'
-const LAYOUT_TRANSITION = {
+export const LAYOUT_TRANSITION = {
   type: 'spring',
   stiffness: 400,
   damping: 35,
