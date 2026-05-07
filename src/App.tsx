@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Agentation } from 'agentation'
+import { DialRoot } from 'dialkit'
+import 'dialkit/styles.css'
 import { TabBar } from './components/TabBar'
 import type { TabVariant } from './transitions'
 import styles from './App.module.css'
@@ -28,6 +30,7 @@ function App() {
       </div>
 
       {import.meta.env.DEV && <Agentation />}
+      {import.meta.env.DEV && <DialRoot position="top-right" />}
     </div>
   )
 }

@@ -1,5 +1,25 @@
 # PROGRESS.md
 
+## Session 2026-05-07
+
+**Built this session:**
+
+- Installed DialKit — `Springs` panel wired into `TabBar` with live controls for all 4 springs (`layout`, `reorder`, `minimize`, `restore`) plus `bounceStiffness`/`bounceDamping` sliders for drag snap-back
+- `DialRoot` added to `App.tsx` (DEV-only, top-right); `SpringTransition` type updated with `mass?: number` for DialKit compatibility
+- Fixed StrictMode bug — `prevVariant` was a `useRef` mutated during render, causing transitions to silently not fire in StrictMode's double-invoke; changed to `useState` (React-safe, same timing)
+- Fixed ESLint `react-hooks/refs` errors from the above; established habit of running both `npm run build` and `npm run lint` after changes
+
+**Current state:** All springs are tunable live via the DialKit panel. Workflow: adjust sliders → click variant button → observe → repeat → copy final values back to `transitions.ts`. All springs still at placeholder values (`stiffness: 400, damping: 35`) — nothing tuned yet. Spring map: `layout` handles expand↔collapse, `minimize`/`restore` handle transitions to/from minimized, `reorder` is the resting/drag state. `collapsed↔minimized` falls through to `layout` for now.
+
+**Up next:**
+
+- **Dial in all springs** — tune `layout`, `minimize`, `restore`, `reorder`, `bounceStiffness`, `bounceDamping` for feel; add new map entries for `collapsed↔minimized` if needed
+- **Fix minimized animation** — tab labels disappear abruptly; needs `AnimatePresence` for label exit
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+- **Intro animation (build last)**
+
 ## Session 2026-05-06
 
 **Built this session:**

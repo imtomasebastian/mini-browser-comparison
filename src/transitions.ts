@@ -4,6 +4,7 @@ export type SpringTransition = {
   type: 'spring'
   stiffness: number
   damping: number
+  mass?: number
 }
 
 export const REORDER_TRANSITION: SpringTransition = {
