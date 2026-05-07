@@ -1,5 +1,15 @@
 # PROGRESS.md
 
+## Session 2026-05-07 (cont.)
+
+**Built this session:**
+
+- Fixed coupling bug — `Reorder.Item` was hardwired to `reorderTransition` always, meaning it never participated in variant transition springs; now it uses `layoutTransition` (same as `Tab`), so both animate together during expand/collapse/minimize and both reset to the reorder spring after `onLayoutAnimationComplete` fires. `reorderTransition` prop removed from `DraggableTab`.
+
+**Current state:** Spring coupling is correct. During any variant transition, Tab and Reorder.Item move with the same spring. At rest (and during drag), both use the reorder spring. DialKit panel has 6 controls — 4 springs + 2 drag sliders — all still at placeholder values.
+
+**Up next:** (same as below)
+
 ## Session 2026-05-07
 
 **Built this session:**

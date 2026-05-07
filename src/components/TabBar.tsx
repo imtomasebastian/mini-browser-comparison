@@ -35,7 +35,6 @@ interface DraggableTabProps {
   activeTabId: string
   onActivate: (id: string) => void
   layoutTransition: SpringTransition
-  reorderTransition: SpringTransition
   bounceStiffness: number
   bounceDamping: number
   onTransitionComplete: () => void
@@ -47,7 +46,6 @@ function DraggableTab({
   activeTabId,
   onActivate,
   layoutTransition,
-  reorderTransition,
   bounceStiffness,
   bounceDamping,
   onTransitionComplete,
@@ -66,7 +64,7 @@ function DraggableTab({
           isDragging.current = false
         }, 0)
       }}
-      transition={{ layout: reorderTransition }}
+      transition={{ layout: layoutTransition }}
       dragTransition={{ bounceStiffness, bounceDamping }}
     >
       <Tab
@@ -137,7 +135,6 @@ export function TabBar({ variant }: TabBarProps) {
           activeTabId={activeTabId}
           onActivate={setActiveTabId}
           layoutTransition={activeTransition}
-          reorderTransition={springs.reorder as SpringTransition}
           bounceStiffness={springs.bounceStiffness}
           bounceDamping={springs.bounceDamping}
           onTransitionComplete={() =>
