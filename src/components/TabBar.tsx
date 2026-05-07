@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { Reorder } from 'framer-motion'
-import { Tab, LAYOUT_TRANSITION } from './Tab'
-import type { TabVariant } from './Tab'
+import { Tab } from './Tab'
+import { getLayoutTransition, REORDER_TRANSITION } from '../transitions'
+import type { TabVariant, SpringTransition } from '../transitions'
 import { IconShopify, IconG2 } from './icons'
 import styles from './TabBar.module.css'
 
@@ -32,6 +33,8 @@ interface DraggableTabProps {
   variant: TabVariant
   activeTabId: string
   onActivate: (id: string) => void
+  layoutTransition: SpringTransition
+  onTransitionComplete: () => void
 }
 
 function DraggableTab({
@@ -39,6 +42,8 @@ function DraggableTab({
   variant,
   activeTabId,
   onActivate,
+  layoutTransition,
+  onTransitionComplete,
 }: DraggableTabProps) {
   const isDragging = useRef(false)
 
@@ -54,7 +59,7 @@ function DraggableTab({
           isDragging.current = false
         }, 0)
       }}
-      transition={{ layout: LAYOUT_TRANSITION }}
+      transition={{ layout: REORDER_TRANSITION }}
       dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
     >
       <Tab
@@ -66,6 +71,8 @@ function DraggableTab({
         onClick={() => {
           if (!isDragging.current) onActivate(tab.id)
         }}
+        layoutTransition={layoutTransition}
+        onTransitionComplete={onTransitionComplete}
       />
     </Reorder.Item>
   )
@@ -78,6 +85,14 @@ interface TabBarProps {
 export function TabBar({ variant }: TabBarProps) {
   const [tabs, setTabs] = useState<TabData[]>(INITIAL_TABS)
   const [activeTabId, setActiveTabId] = useState('shopify')
+  const [activeTransition, setActiveTransition] =
+    useState<SpringTransition>(REORDER_TRANSITION)
+  const prevVariant = useRef<TabVariant>(variant)
+
+  if (variant !== prevVariant.current) {
+    setActiveTransition(getLayoutTransition(prevVariant.current, variant))
+    prevVariant.current = variant
+  }
 
   return (
     <Reorder.Group
@@ -94,6 +109,8 @@ export function TabBar({ variant }: TabBarProps) {
           variant={variant}
           activeTabId={activeTabId}
           onActivate={setActiveTabId}
+          layoutTransition={activeTransition}
+          onTransitionComplete={() => setActiveTransition(REORDER_TRANSITION)}
         />
       ))}
     </Reorder.Group>

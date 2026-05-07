@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
 import styles from './Tab.module.css'
+import { LAYOUT_TRANSITION } from '../transitions'
+import type { TabVariant, SpringTransition } from '../transitions'
 
-export type TabVariant = 'expanded' | 'collapsed' | 'minimized'
+export type { TabVariant }
 
 export interface TabProps {
   variant: TabVariant
@@ -10,16 +12,13 @@ export interface TabProps {
   label: string
   collapsedWidth: number
   onClick?: () => void
+  layoutTransition?: SpringTransition
+  onTransitionComplete?: () => void
 }
 
 const SHADOW_ACTIVE = '#15182814 0px 1px 2px, #1518280a 0px 2px 6px'
 const SHADOW_NONE =
   '0px 0px 0px 0px rgba(21,24,40,0), 0px 0px 0px 0px rgba(21,24,40,0)'
-export const LAYOUT_TRANSITION = {
-  type: 'spring',
-  stiffness: 400,
-  damping: 35,
-} as const
 
 export function Tab({
   variant,
@@ -28,6 +27,8 @@ export function Tab({
   label,
   collapsedWidth,
   onClick,
+  layoutTransition = LAYOUT_TRANSITION,
+  onTransitionComplete,
 }: TabProps) {
   const isMinimized = variant === 'minimized'
   const isCollapsedInactive = variant === 'collapsed' && !active
@@ -51,7 +52,8 @@ export function Tab({
       layout
       style={{ width, borderRadius: 10 }}
       animate={{ boxShadow: active ? SHADOW_ACTIVE : SHADOW_NONE }}
-      transition={{ layout: LAYOUT_TRANSITION }}
+      transition={{ layout: layoutTransition }}
+      onLayoutAnimationComplete={onTransitionComplete}
     >
       <motion.div layout className={styles.icon}>
         {icon}
@@ -71,7 +73,7 @@ export function Tab({
           animate={{ opacity: isCollapsedInactive ? 1 : 0 }}
           initial={false}
           transition={{
-            layout: LAYOUT_TRANSITION,
+            layout: layoutTransition,
             opacity: { duration: 0.15, ease: 'linear' },
           }}
         />

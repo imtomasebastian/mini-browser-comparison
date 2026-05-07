@@ -1,5 +1,26 @@
 # PROGRESS.md
 
+## Session 2026-05-06
+
+**Built this session:**
+
+- Created `src/transitions.ts` — single source of truth for all springs (`LAYOUT_TRANSITION`, `REORDER_TRANSITION`, `MINIMIZE_TRANSITION`, `RESTORE_TRANSITION`), lookup-based `getLayoutTransition(prev, current)` with all 6 variant→variant slots defined, `TabVariant` type moved here from `Tab.tsx`
+- Directional springs architecture — `TabBar` detects variant change inline during render (setState-during-render pattern), sets `activeTransition` via `useState`, resets to `REORDER_TRANSITION` via `onLayoutAnimationComplete` on Tab's root `motion.div`
+- `Reorder.Item` now always uses `REORDER_TRANSITION` (decoupled from variant transition spring)
+- `Tab` accepts `layoutTransition` + `onTransitionComplete` props; FadeOverlay uses same `layoutTransition`
+- Fixed fast refresh warning — `Tab.tsx` no longer exports constants, only types and the component
+
+**Current state:** Directional springs architecture is fully wired. All 6 transition slots exist in the map but currently share the same placeholder spring values (`stiffness: 400, damping: 35`) — behavior is identical to before, nothing visually changed yet. Architecture is ready for tuning. Minimized label hide/show animation is still wrong (labels disappear abruptly, not as intended).
+
+**Up next:**
+
+- **Dial in springs with DialKit** — assign DialKit controls to `LAYOUT_TRANSITION`, `REORDER_TRANSITION`, `MINIMIZE_TRANSITION`, `RESTORE_TRANSITION` and tune each for feel
+- **Fix minimized animation** — tab labels are not hiding the intended way when entering Minimized; likely needs `AnimatePresence` for label exit
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+- **Intro animation (build last)**
+
 ## Session 2026-04-28
 
 **Built this session:**

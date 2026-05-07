@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Agentation } from 'agentation'
 import { TabBar } from './components/TabBar'
-import type { TabVariant } from './components/Tab'
+import type { TabVariant } from './transitions'
 import styles from './App.module.css'
 
 const variants: TabVariant[] = ['expanded', 'collapsed', 'minimized']
