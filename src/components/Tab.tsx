@@ -35,11 +35,7 @@ export function Tab({
 
   const width = isMinimized ? 40 : isCollapsedInactive ? collapsedWidth : 'auto'
 
-  const tabClass = [
-    styles.tab,
-    active ? styles.active : '',
-    isMinimized ? styles.minimized : '',
-  ]
+  const tabClass = [styles.tab, active ? styles.active : '']
     .filter(Boolean)
     .join(' ')
 
@@ -59,25 +55,21 @@ export function Tab({
         {icon}
       </motion.div>
 
-      {!isMinimized && (
-        <motion.span layout className={styles.label}>
-          {label}
-        </motion.span>
-      )}
+      <motion.span layout className={styles.label}>
+        {label}
+      </motion.span>
 
-      {!isMinimized && (
-        <motion.div
-          aria-hidden="true"
-          layout
-          className={styles.fadeOverlay}
-          animate={{ opacity: isCollapsedInactive ? 1 : 0 }}
-          initial={false}
-          transition={{
-            layout: layoutTransition,
-            opacity: { duration: 0.15, ease: 'linear' },
-          }}
-        />
-      )}
+      <motion.div
+        aria-hidden="true"
+        layout
+        className={styles.fadeOverlay}
+        animate={{ opacity: isCollapsedInactive || isMinimized ? 1 : 0 }}
+        initial={false}
+        transition={{
+          layout: layoutTransition,
+          opacity: { duration: 0.15, ease: 'linear' },
+        }}
+      />
     </motion.div>
   )
 }
