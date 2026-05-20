@@ -51,8 +51,16 @@
   top: 50%;
   right: 0;
   translate: 0 -50%;
-  opacity: 0;
-  background-image: linear-gradient(90deg, transparent 0%, var(--tab-current-bg) 90%);
   z-index: 0;
   pointer-events: none;
+}
+
+.fadeOverlayGradient {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--tab-current-bg) 90%
+  );
 }

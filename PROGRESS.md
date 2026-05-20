@@ -1,5 +1,25 @@
 # PROGRESS.md
 
+## Session 2026-05-20
+
+**Built this session:**
+
+- Fixed minimized animation — removed `{!isMinimized && ...}` conditional guards from label and FadeOverlay (both now always in DOM); deleted `.tab.minimized` CSS class; FadeOverlay opacity condition extended to `isCollapsedInactive || isMinimized`; `overflow: clip` naturally clips label as tab shrinks to 40px
+- Investigated FadeOverlay opacity bug — during expand animations (collapsed→expanded, minimized→expanded), opacity snaps to 0 immediately instead of animating; root cause not yet resolved; reverted all attempted fixes back to committed state (`a7e6afb`)
+- Explored animation slow-mo tooling — built `devAnimationSpeed.ts` (patches `rAF` + `performance.now` + `Element.prototype.animate`), wired to DialKit "speed" slider; also reverted — will rebuild after FadeOverlay is fixed
+
+**Current state:** Back to clean committed state (`a7e6afb`). Minimized animation is fixed (label clips naturally, FadeOverlay covers right edge). FadeOverlay opacity animates correctly on collapse but snaps to 0 immediately on expand — the `layout` + `animate={{ opacity }}` interaction on the same element appears to be the root cause (Framer Motion docs warn about this pattern). Priority order changed: build full BrowserBar first, then tune springs against the complete UI. Intro animation moved to hold.
+
+**Up next:**
+
+- **Fix FadeOverlay opacity on expand** — try wrapper element pattern (outer `motion.div` with `layout` for FLIP, inner `motion.div` with `animate={{ opacity }}` only); our `Element.prototype.animate` patch was inadvertently disrupting WAAPI `fill` mode, so fix that guard too (`if (scale !== 1)`) when rebuilding speed control
+- **Rebuild animation speed control** — after FadeOverlay is fixed; import `devAnimationSpeed.ts` as first import in `main.tsx` (before Framer Motion evaluates, so rAF patch lands in time)
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+- **Dial in all springs** — tune against complete UI
+- ~~Intro animation~~ — hold / maybe later
+
 ## Session 2026-05-07 (cont.)
 
 **Built this session:**

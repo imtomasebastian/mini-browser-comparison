@@ -63,13 +63,15 @@ export function Tab({
         aria-hidden="true"
         layout
         className={styles.fadeOverlay}
-        animate={{ opacity: isCollapsedInactive || isMinimized ? 1 : 0 }}
-        initial={false}
-        transition={{
-          layout: layoutTransition,
-          opacity: { duration: 0.15, ease: 'linear' },
-        }}
-      />
+        transition={{ layout: layoutTransition }}
+      >
+        <motion.div
+          className={styles.fadeOverlayGradient}
+          animate={{ opacity: isCollapsedInactive || isMinimized ? 1 : 0 }}
+          initial={false}
+          transition={{ opacity: { duration: 0.15, ease: 'linear' } }}
+        />
+      </motion.div>
     </motion.div>
   )
 }
