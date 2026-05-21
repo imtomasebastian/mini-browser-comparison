@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import styles from './Tab.module.css'
-import { LAYOUT_TRANSITION } from '../transitions'
+import { LAYOUT_TRANSITION, getSpringSettleTime } from '../transitions'
 import type { TabVariant, SpringTransition } from '../transitions'
 
 export type { TabVariant }
@@ -16,9 +16,7 @@ export interface TabProps {
   onTransitionComplete?: () => void
 }
 
-const SHADOW_ACTIVE = '#15182814 0px 1px 2px, #1518280a 0px 2px 6px'
-const SHADOW_NONE =
-  '0px 0px 0px 0px rgba(21,24,40,0), 0px 0px 0px 0px rgba(21,24,40,0)'
+const OVERLAY_FADE = 0.05
 
 export function Tab({
   variant,
@@ -47,7 +45,6 @@ export function Tab({
       className={tabClass}
       layout
       style={{ width, borderRadius: 10 }}
-      animate={{ boxShadow: active ? SHADOW_ACTIVE : SHADOW_NONE }}
       transition={{ layout: layoutTransition }}
       onLayoutAnimationComplete={onTransitionComplete}
     >
@@ -69,7 +66,19 @@ export function Tab({
           className={styles.fadeOverlayGradient}
           animate={{ opacity: isCollapsedInactive || isMinimized ? 1 : 0 }}
           initial={false}
-          transition={{ opacity: { duration: 0.15, ease: 'linear' } }}
+          transition={{
+            opacity: {
+              duration: OVERLAY_FADE,
+              ease: 'linear',
+              delay:
+                isCollapsedInactive || isMinimized
+                  ? 0
+                  : Math.max(
+                      0,
+                      getSpringSettleTime(layoutTransition) - OVERLAY_FADE
+                    ),
+            },
+          }}
         />
       </motion.div>
     </motion.div>

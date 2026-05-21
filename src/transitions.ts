@@ -38,6 +38,16 @@ const TRANSITION_MAP: Partial<
   'minimized->expanded': RESTORE_TRANSITION,
 }
 
+export function getSpringSettleTime(
+  transition: SpringTransition,
+  threshold = 0.01
+): number {
+  const { stiffness, damping, mass = 1 } = transition
+  const omega = Math.sqrt(stiffness / mass)
+  const zeta = damping / (2 * Math.sqrt(stiffness * mass))
+  return -Math.log(threshold) / (zeta * omega)
+}
+
 export function getLayoutTransition(
   prev: TabVariant,
   current: TabVariant

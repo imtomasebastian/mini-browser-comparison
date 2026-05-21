@@ -1,5 +1,24 @@
 # PROGRESS.md
 
+## Session 2026-05-21
+
+**Built this session:**
+
+- Fixed FadeOverlay opacity snap — root cause was FLIP timing race (`layout` + `animate` on same element causes FM to see `from === to` for opacity); fixed by splitting into outer `motion.div` with `layout` (FLIP correction) and inner `motion.div` with `animate={{ opacity }}` only
+- Added direction-aware fade timing — overlay fades in immediately on collapse, fades out at the end of the expand animation using a spring-derived delay (`getSpringSettleTime` in `transitions.ts`); delay auto-adjusts when spring constants change
+- Added `getSpringSettleTime(transition, threshold?)` to `transitions.ts` — computes settle time from spring physics formula `t_s = -ln(ε) / (ζ·ωn)` so overlay timing always matches the layout spring
+- Moved `box-shadow` from FM `animate` to CSS (`.tab.active`) — was needlessly animated; now instant like all other active/inactive style changes; removed `SHADOW_ACTIVE`/`SHADOW_NONE` constants and `animate` prop from tab root
+
+**Current state:** FadeOverlay animates correctly in all directions. On collapse the gradient appears immediately; on expand it stays visible and fades out right as the spring settles (~263ms for stiffness 400, damping 35 at 1% threshold). The wrapper split (`fadeOverlay` outer + `fadeOverlayGradient` inner) is the canonical pattern for animating non-layout values on elements that also need FLIP correction. `OVERLAY_FADE` is 0.05s after user tuning.
+
+**Up next:**
+
+- Rebuild animation speed control — `devAnimationSpeed.ts` (patches `rAF` + `performance.now` + `Element.prototype.animate`), wired to DialKit "speed" slider; fix guard (`if (scale !== 1)`) for WAAPI `fill` mode; import as first import in `main.tsx`
+- Build `WindowControls` + `WindowControl` component (3 dots, 6 states, Fullscreen variant-aware)
+- Build `IconButton` (28×28 chevron, 3 states, hidden in Minimized)
+- Assemble full `BrowserBar` (WindowControls + TabBar + IconButton, correct container sizing per variant)
+- **Dial in all springs** — tune against complete UI
+
 ## Session 2026-05-20
 
 **Built this session:**
