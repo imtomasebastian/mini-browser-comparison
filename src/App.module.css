@@ -8,32 +8,3 @@
   background-color: var(--color-app-bg);
   font-family: Inter, system-ui, sans-serif;
 }
-
-.variantSwitcher {
-  display: flex;
-  gap: 8px;
-}
-
-.variantButton {
-  padding: 6px 14px;
-  border-radius: var(--radius-button);
-  border: 1px solid var(--color-button-border);
-  background-color: var(--color-app-surface);
-  color: var(--color-button-text);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: Inter, system-ui, sans-serif;
-}
-
-.variantButton.active {
-  background-color: var(--color-button-active-bg);
-  color: var(--color-button-active-text);
-}
-
-.browserBarShell {
-  background-color: var(--color-app-surface);
-  border-radius: var(--radius-tab-bar);
-  padding: 4px;
-  border: 1px solid var(--color-app-surface-border);
-}

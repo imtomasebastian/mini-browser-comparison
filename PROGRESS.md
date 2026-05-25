@@ -1,5 +1,25 @@
 # PROGRESS.md
 
+## Session 2026-05-22
+
+**Built this session:**
+
+- Extracted `WindowControls` from Paper MCP — all states (Close/Minimize/Fullscreen × Default/Hover/Pressed, Fullscreen has 6 states for Expanded/Collapsed variants), exact SVG icons and color tokens
+- Created `WindowControls.tsx` — 3 inline traffic light buttons, CSS-only `:hover` on container for simultaneous icon reveal, variant-aware Fullscreen icon (collapse vs expand arrows), granular callbacks (`onFullscreenClick`/`onMinimizeClick`/`onCloseClick`), Close + Minimize are no-ops for now
+- Created `MiniBrowser.tsx` — master composition root; owns `variant` state (moved from `App.tsx`); Fullscreen toggles `expanded ↔ collapsed`; BrowserBar flex row (WindowControls + TabBar, gap 16px, padding-left 12px)
+- Added 9 traffic light color tokens to `tokens.css` (default/hover/pressed per button)
+- Simplified `App.tsx` to `<MiniBrowser />` + dev tools only; removed variant switcher scaffolding
+- Fixed icon z-index bleed during drag-to-reorder — icon `z-index: 1` was escaping `.tab`'s boundary and competing with FM's drag `z-index: 1` on `Reorder.Item`; fixed with `isolation: isolate` on `.tab`
+
+**Current state:** Full mini-browser pill is visible — red/orange/green traffic lights on the left, tabs in the middle. Hovering any traffic light reveals all three icons simultaneously (CSS-only). Clicking the green button animates the tab bar between expanded ↔ collapsed. All tab interactions (drag-to-reorder, active switching, variant animations) intact. `IconButton` (chevron) not yet composed into the BrowserBar — TabBar still fills the full right side.
+
+**Up next:**
+
+- Build `IconButton` component (28×28 chevron, 3 states from Paper — extract via `/paper-extract`), compose into MiniBrowser BrowserBar on the right
+- Wire up `minimized` variant — decide what it triggers (currently no button triggers it); the `minimized` state exists in the codebase but is now decoupled from WindowControls
+- Rebuild animation speed control — `devAnimationSpeed.ts` (patches `rAF` + `performance.now` + `Element.prototype.animate`), wired to DialKit "speed" slider
+- Plan future Fullscreen hover dropdown (timed hover → dropdown with corner/position options, macOS-style) — no-op for now but architecture is ready
+
 ## Session 2026-05-21
 
 **Built this session:**

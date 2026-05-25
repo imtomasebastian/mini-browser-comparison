@@ -1,0 +1,65 @@
+.controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.button {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-control-border);
+  padding: 0;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+}
+
+.controls:hover .icon {
+  opacity: 1;
+}
+
+/* Close */
+.close {
+  background-color: var(--color-control-close);
+}
+.close:hover {
+  background-color: var(--color-control-close-hover);
+}
+.close:active {
+  background-color: var(--color-control-close-pressed);
+}
+
+/* Minimize */
+.minimize {
+  background-color: var(--color-control-minimize);
+}
+.minimize:hover {
+  background-color: var(--color-control-minimize-hover);
+}
+.minimize:active {
+  background-color: var(--color-control-minimize-pressed);
+}
+
+/* Fullscreen */
+.fullscreen {
+  background-color: var(--color-control-fullscreen);
+}
+.fullscreen:hover {
+  background-color: var(--color-control-fullscreen-hover);
+}
+.fullscreen:active {
+  background-color: var(--color-control-fullscreen-pressed);
+}

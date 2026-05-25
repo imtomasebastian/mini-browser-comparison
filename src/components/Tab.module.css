@@ -9,6 +9,7 @@
   padding: 10px 12px;
   overflow: clip;
   position: relative;
+  isolation: isolate;
   background-color: var(--color-tab-bg);
   flex-shrink: 0;
   cursor: pointer;

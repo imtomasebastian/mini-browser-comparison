@@ -12,6 +12,24 @@
   --color-button-text: #4a4d5e;
   --color-button-border: #c8c8cc;
 
+  /* Window controls */
+  --color-control-close: #eb3441;
+  --color-control-close-hover: #ff6671;
+  --color-control-close-pressed: #cc303b;
+  --color-control-minimize: #f4a43a;
+  --color-control-minimize-hover: #febb62;
+  --color-control-minimize-pressed: #dd8919;
+  --color-control-fullscreen: #5acc5a;
+  --color-control-fullscreen-hover: #74dc74;
+  --color-control-fullscreen-pressed: #41a741;
+  --color-control-border: #15182814;
+
+  /* Icon button */
+  --color-icon-button-bg: #f4f4f6;
+  --color-icon-button-bg-hover: #e3e3e6;
+  --color-icon-button-bg-pressed: #dddde0;
+  --color-icon-button-icon: #686c7f;
+
   /* Shadows */
   --shadow-tab-active: #15182814 0px 1px 2px, #1518280a 0px 2px 6px;
 
