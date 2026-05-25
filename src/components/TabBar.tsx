@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react'
 import { Reorder } from 'framer-motion'
-import { useDialKit } from 'dialkit'
 import { Tab } from './Tab'
-import { REORDER_TRANSITION } from '../transitions'
 import type { TabVariant, SpringTransition } from '../transitions'
 import { IconShopify, IconG2 } from './icons'
 import styles from './TabBar.module.css'
@@ -85,39 +83,21 @@ function DraggableTab({
 
 interface TabBarProps {
   variant: TabVariant
+  layoutTransition: SpringTransition
+  onTransitionComplete: () => void
+  bounceStiffness: number
+  bounceDamping: number
 }
 
-export function TabBar({ variant }: TabBarProps) {
+export function TabBar({
+  variant,
+  layoutTransition,
+  onTransitionComplete,
+  bounceStiffness,
+  bounceDamping,
+}: TabBarProps) {
   const [tabs, setTabs] = useState<TabData[]>(INITIAL_TABS)
   const [activeTabId, setActiveTabId] = useState('shopify')
-  const [activeTransition, setActiveTransition] =
-    useState<SpringTransition>(REORDER_TRANSITION)
-  const [prevVariant, setPrevVariant] = useState<TabVariant>(variant)
-
-  const springs = useDialKit('Springs', {
-    layout: { type: 'spring', stiffness: 400, damping: 35 },
-    reorder: { type: 'spring', stiffness: 400, damping: 35 },
-    minimize: { type: 'spring', stiffness: 400, damping: 35 },
-    restore: { type: 'spring', stiffness: 400, damping: 35 },
-    bounceStiffness: [300, 0, 1000],
-    bounceDamping: [20, 0, 100],
-  })
-
-  function getDialTransition(
-    prev: TabVariant,
-    current: TabVariant
-  ): SpringTransition {
-    if (prev === 'expanded' && current === 'minimized')
-      return springs.minimize as SpringTransition
-    if (prev === 'minimized' && current === 'expanded')
-      return springs.restore as SpringTransition
-    return springs.layout as SpringTransition
-  }
-
-  if (variant !== prevVariant) {
-    setPrevVariant(variant)
-    setActiveTransition(getDialTransition(prevVariant, variant))
-  }
 
   return (
     <Reorder.Group
@@ -134,12 +114,10 @@ export function TabBar({ variant }: TabBarProps) {
           variant={variant}
           activeTabId={activeTabId}
           onActivate={setActiveTabId}
-          layoutTransition={activeTransition}
-          bounceStiffness={springs.bounceStiffness}
-          bounceDamping={springs.bounceDamping}
-          onTransitionComplete={() =>
-            setActiveTransition(springs.reorder as SpringTransition)
-          }
+          layoutTransition={layoutTransition}
+          bounceStiffness={bounceStiffness}
+          bounceDamping={bounceDamping}
+          onTransitionComplete={onTransitionComplete}
         />
       ))}
     </Reorder.Group>

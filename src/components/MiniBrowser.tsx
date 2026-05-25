@@ -1,27 +1,85 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { useDialKit } from 'dialkit'
 import { WindowControls } from './WindowControls'
 import { TabBar } from './TabBar'
 import { IconButton } from './IconButton'
-import type { TabVariant } from '../transitions'
+import type { TabVariant, SpringTransition } from '../transitions'
+import { REORDER_TRANSITION } from '../transitions'
 import styles from './MiniBrowser.module.css'
+
+// Shell width per variant — tune visually
+const SHELL_WIDTHS: Record<TabVariant, number> = {
+  expanded: 552,
+  collapsed: 386,
+  minimized: 258,
+}
 
 export function MiniBrowser() {
   const [variant, setVariant] = useState<TabVariant>('expanded')
+  const [activeTransition, setActiveTransition] =
+    useState<SpringTransition>(REORDER_TRANSITION)
+  const [prevVariant, setPrevVariant] = useState<TabVariant>(variant)
+
+  const springs = useDialKit('Springs', {
+    layout: { type: 'spring', stiffness: 400, damping: 35 },
+    reorder: { type: 'spring', stiffness: 400, damping: 35 },
+    minimize: { type: 'spring', stiffness: 400, damping: 35 },
+    restore: { type: 'spring', stiffness: 400, damping: 35 },
+    bounceStiffness: [300, 0, 1000],
+    bounceDamping: [20, 0, 100],
+  })
+
+  function getDialTransition(
+    prev: TabVariant,
+    current: TabVariant
+  ): SpringTransition {
+    if (prev === 'expanded' && current === 'minimized')
+      return springs.minimize as SpringTransition
+    if (prev === 'minimized' && current === 'expanded')
+      return springs.restore as SpringTransition
+    return springs.layout as SpringTransition
+  }
+
+  if (variant !== prevVariant) {
+    setPrevVariant(variant)
+    setActiveTransition(getDialTransition(prevVariant, variant))
+  }
 
   function handleFullscreenClick() {
     setVariant((v) => (v === 'expanded' ? 'collapsed' : 'expanded'))
   }
 
+  function handleTransitionComplete() {
+    setActiveTransition(springs.reorder as SpringTransition)
+  }
+
   return (
-    <div className={styles.shell}>
-      <div className={styles.browserBar}>
+    <motion.div
+      className={styles.shell}
+      layout
+      style={{ width: SHELL_WIDTHS[variant] }}
+      transition={{ layout: activeTransition }}
+    >
+      <motion.div
+        className={styles.browserBar}
+        layout
+        transition={{ layout: activeTransition }}
+      >
         <WindowControls
           variant={variant}
+          layoutTransition={activeTransition}
           onFullscreenClick={handleFullscreenClick}
         />
-        <TabBar variant={variant} />
-        <IconButton />
-      </div>
-    </div>
+        <TabBar
+          variant={variant}
+          layoutTransition={activeTransition}
+          onTransitionComplete={handleTransitionComplete}
+          bounceStiffness={springs.bounceStiffness}
+          bounceDamping={springs.bounceDamping}
+        />
+        <IconButton layoutTransition={activeTransition} />
+      </motion.div>
+    </motion.div>
   )
 }

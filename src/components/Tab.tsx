@@ -48,11 +48,19 @@ export function Tab({
       transition={{ layout: layoutTransition }}
       onLayoutAnimationComplete={onTransitionComplete}
     >
-      <motion.div layout className={styles.icon}>
+      <motion.div
+        layout
+        className={styles.icon}
+        transition={{ layout: layoutTransition }}
+      >
         {icon}
       </motion.div>
 
-      <motion.span layout className={styles.label}>
+      <motion.span
+        layout
+        className={styles.label}
+        transition={{ layout: layoutTransition }}
+      >
         {label}
       </motion.span>
 

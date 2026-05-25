@@ -1,5 +1,24 @@
 # PROGRESS.md
 
+## Session 2026-05-25
+
+**Built this session:**
+
+- Extracted `IconButton` from Paper MCP — 28×28px, 3 states (Default/Hover/Pressed), chevron SVG, `[transform:scale(0.9)]` annotation on Pressed state; added 4 tokens to `tokens.css`
+- Created `IconButton.tsx` + `IconButton.module.css` — `motion.button` with `whileTap={{ scale: 0.9 }}`, CSS `:hover`/`:active` for background states, composed into `MiniBrowser` BrowserBar on the right
+- Extended layout animation to the whole shell — shell and browserBar converted to `motion.div` with `layout`; `WindowControls` root converted to `motion.div` with `layout`; `IconButton` given `layout` prop; all elements share the same `activeTransition` spring so shell, controls, tabs, and icon button animate as one unit
+- Lifted `activeTransition` + `prevVariant` state and DialKit springs from `TabBar` up to `MiniBrowser` — `TabBar` is now a pure presentational component receiving `layoutTransition`, `onTransitionComplete`, `bounceStiffness`, `bounceDamping` as props
+- Added `SHELL_WIDTHS` constants — `expanded: 552`, `collapsed: 386`, `minimized: 258` (minimized not yet wired)
+- Fixed inner tab content spring mismatch — `motion.div` (icon) and `motion.span` (label) inside `Tab` were missing `transition={{ layout: layoutTransition }}`; caused visible desync when counter-correcting multiple parent FLIP scales, especially after drag-to-reorder
+
+**Current state:** Full browser pill animates as a single unit on expand/collapse — shell, traffic lights, tabs, and chevron all move with the same spring. Clicking the green fullscreen button collapses the shell from 552px → 386px and expands back, with WindowControls anchored left and IconButton anchored right throughout. Drag-to-reorder and all tab interactions remain intact. `minimized` variant still has no trigger button.
+
+**Up next:**
+
+- Wire up `minimized` variant — decide which button triggers it (Minimize button is the obvious candidate); `SHELL_WIDTHS.minimized` is already defined at 258px
+- Rebuild animation speed control — `devAnimationSpeed.ts` (patches `rAF` + `performance.now` + `Element.prototype.animate`), wired to DialKit "speed" slider; import as first import in `main.tsx`
+- Dial in all springs — tune `layout`, `minimize`, `restore`, `reorder`, `bounceStiffness`, `bounceDamping` against the complete UI
+
 ## Session 2026-05-22
 
 **Built this session:**

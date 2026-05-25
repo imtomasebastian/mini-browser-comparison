@@ -1,8 +1,10 @@
-import type { TabVariant } from '../transitions'
+import { motion } from 'framer-motion'
+import type { TabVariant, SpringTransition } from '../transitions'
 import styles from './WindowControls.module.css'
 
 interface WindowControlsProps {
   variant: TabVariant
+  layoutTransition: SpringTransition
   onFullscreenClick?: () => void
   onMinimizeClick?: () => void
   onCloseClick?: () => void
@@ -10,12 +12,17 @@ interface WindowControlsProps {
 
 export function WindowControls({
   variant,
+  layoutTransition,
   onFullscreenClick,
   onMinimizeClick,
   onCloseClick,
 }: WindowControlsProps) {
   return (
-    <div className={styles.controls}>
+    <motion.div
+      className={styles.controls}
+      layout
+      transition={{ layout: layoutTransition }}
+    >
       <button
         type="button"
         className={`${styles.button} ${styles.close}`}
@@ -73,9 +80,8 @@ export function WindowControls({
             <path d="M7.5 4L4 7.5V5C4 4.448 4.448 4 5 4H7.5Z" fill="#2C7E2D" />
             <path d="M4 3C4 3.552 3.552 4 3 4H0.5L4 0.5V3Z" fill="#2C7E2D" />
           </svg>
-
         ) : (
-           <svg
+          <svg
             className={styles.icon}
             width="8"
             height="8"
@@ -94,6 +100,6 @@ export function WindowControls({
           </svg>
         )}
       </button>
-    </div>
+    </motion.div>
   )
 }
