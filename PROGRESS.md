@@ -1,5 +1,22 @@
 # PROGRESS.md
 
+## Session 2026-05-27
+
+**Built this session:**
+
+- Research only — no code written; analyzed Attio's animated conic-gradient pill border technique for future button border animation
+
+**Current state:** Same as 2026-05-25. Full browser pill animates as one unit. No content area yet.
+
+**Future plan — Animated border button:** Attio's technique uses `conic-gradient` with three animated CSS custom properties (`--angle`, `--x`, `--y`) driven by a `requestAnimationFrame` loop. Moving `--x` across the element width (rather than just rotating `--angle`) compensates for the uneven angular velocity of a conic-gradient on a wide/short shape. For variable-width buttons, `--x` range and `--y` center must be measured at runtime via `ResizeObserver`. No Framer Motion — pure JS + CSS custom properties. Full research saved in memory: `reference_animated_border.md`.
+
+**Up next:**
+
+- **Prep Paper design for browser content area**, then extract and build it — decided: collapsed = content disappears entirely (shell stays at 44px, same as today); expanded = BrowserBar + content area at a fixed height; same `SHELL_HEIGHTS` pattern as `SHELL_WIDTHS`; `overflow: hidden` on shell clips content as shell shrinks; `AnimatePresence` on content area for graceful exit animation (layer on after initial build)
+- Wire up `minimized` variant — Minimize button is the natural trigger; `SHELL_WIDTHS.minimized` already at 258px
+- Rebuild animation speed control — `devAnimationSpeed.ts` patching `rAF` + `performance.now` + `Element.prototype.animate`, imported first in `main.tsx`, wired to DialKit "speed" slider
+- Dial in all springs once full shell shape is established
+
 ## Session 2026-05-25
 
 **Built this session:**
