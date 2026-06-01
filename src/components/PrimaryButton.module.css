@@ -1,0 +1,45 @@
+.outer {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 24px;
+  border: 1px solid var(--color-button-primary-border);
+}
+
+.inset {
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  padding: 1px;
+  /* Comet: transparent tail tip (0°) → soft fade-in to solid (50°) → solid body /
+     head (62°) → 2° HARD cut = leading edge (64°) → transparent rest of circle.
+     The 62° hard-edge stop must stay in sync with HEAD in PrimaryButton.tsx. */
+  background-image: conic-gradient(
+    in oklab from var(--angle, 0deg) at var(--x, 50%) var(--y, 50%),
+    oklab(64.9% 0.009 -0.187 / 0) 0deg,
+    oklab(64.9% 0.009 -0.187) 50deg,
+    oklab(64.9% 0.009 -0.187) 62deg,
+    oklab(64.9% 0.009 -0.187 / 0) 64deg,
+    oklab(64.9% 0.009 -0.187 / 0) 360deg
+  );
+}
+
+.inner {
+  position: relative;
+  border-radius: 24px;
+  height: 34px;
+  background-color: var(--color-button-primary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+
+.label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+  color: var(--color-button-primary-text);
+  white-space: nowrap;
+}

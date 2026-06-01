@@ -4,7 +4,7 @@
   --color-tab-bg-active: #ffffff;
   --color-tab-bg-hover: #e3e3e6;
   --color-tab-label: #4a4d5e;
-  --color-app-bg: #e8e8ea;
+  --color-app-bg: #ffffff;
   --color-app-surface: #f4f4f6;
   --color-app-surface-border: #e8e8e9;
   --color-button-active-bg: #1a1a2e;
@@ -37,4 +37,28 @@
   --radius-tab: 10px;
   --radius-tab-bar: 16px;
   --radius-button: 8px;
+  --radius-browser-window: 12px;
+
+  /* List / content area */
+  --color-list-bg: #ffffff;
+  --color-app-title: #151828;
+  --color-app-subtitle: #686c7f;
+  --color-separator: #6e6e7a;
+  --color-star-rating: #157f3c;
+  --color-badge-bg: #e0f0ff;
+  --color-badge-text: #000000;
+  --shadow-browser-window: #15182814 0px 1px 2px, #1518280a 0px 2px 6px;
+
+  /* Install buttons */
+  --color-button-primary-bg: #f2f4ff;
+  --color-button-primary-border: #f2f4ff;
+  --color-button-primary-text: #5c74ff;
+
+  /* App icons */
+  --color-icon-smile: #fcc51f;
+  --color-icon-competitor: #2646e7;
+  --shadow-app-icon-base:
+    #ffffff3d 0px 2px 1px -1px inset, #ffffff1f 0px 1px 2px -0.5px inset,
+    #ffffff29 0px 0.5px 0.5px inset, #ffffff29 0px 8px 24px -4px inset,
+    #15182814 0px 2px 1px -0.5px;
 }

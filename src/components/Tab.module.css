@@ -63,8 +63,8 @@
   position: absolute;
   inset: 0;
   background-image: linear-gradient(
-    90deg,
-    transparent 0%,
+    in oklab 90deg,
+    oklch(from var(--tab-current-bg) l c h / 0) 0%,
     var(--tab-current-bg) 90%
   );
 }

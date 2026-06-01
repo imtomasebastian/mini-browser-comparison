@@ -4,15 +4,21 @@ import { useDialKit } from 'dialkit'
 import { WindowControls } from './WindowControls'
 import { TabBar } from './TabBar'
 import { IconButton } from './IconButton'
+import { BrowserWindow } from './BrowserWindow'
 import type { TabVariant, SpringTransition } from '../transitions'
 import { REORDER_TRANSITION } from '../transitions'
 import styles from './MiniBrowser.module.css'
 
-// Shell width per variant — tune visually
 const SHELL_WIDTHS: Record<TabVariant, number> = {
   expanded: 552,
   collapsed: 386,
   minimized: 258,
+}
+
+const SHELL_HEIGHTS: Record<TabVariant, number> = {
+  expanded: 269,
+  collapsed: 156,
+  minimized: 44,
 }
 
 export function MiniBrowser() {
@@ -58,7 +64,7 @@ export function MiniBrowser() {
     <motion.div
       className={styles.shell}
       layout
-      style={{ width: SHELL_WIDTHS[variant] }}
+      style={{ width: SHELL_WIDTHS[variant], height: SHELL_HEIGHTS[variant] }}
       transition={{ layout: activeTransition }}
     >
       <motion.div
@@ -80,6 +86,7 @@ export function MiniBrowser() {
         />
         <IconButton layoutTransition={activeTransition} />
       </motion.div>
+      <BrowserWindow variant={variant} />
     </motion.div>
   )
 }

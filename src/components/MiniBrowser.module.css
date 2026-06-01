@@ -2,7 +2,10 @@
   background-color: var(--color-app-surface);
   border-radius: var(--radius-tab-bar);
   padding: 4px;
-  border: 1px solid var(--color-app-surface-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
 }
 
 .browserBar {

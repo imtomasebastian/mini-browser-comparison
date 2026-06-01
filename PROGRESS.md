@@ -1,5 +1,59 @@
 # PROGRESS.md
 
+## Session 2026-06-01 (cont.)
+
+**Built this session:**
+
+- **Phase 2 complete — PrimaryButton conic-gradient comet animation.** Rewrote the rAF `tick` to an arc-length parametrization (single cursor `s ∈ [0, P)`, `P = 2L + 2πr`) so the light sweeps the pill at genuinely constant speed. Fixed the root-cause speed bug: caps were budgeted as `πr/2` (quarter circle) while the angle swept a full 180° → corners ran exactly 2× too fast; now budgeted as `πr` (semicircle).
+- Reshaped the gradient into a comet — asymmetric stops give a hard leading edge + soft trailing tail (clockwise travel = increasing gradient-stop position, so the hard cut at the high end always leads); widened the lit band (~20° → ~64°) to lengthen the line. Removed the now-useless `--y` jitter (`--y = h/2` always) and the orphaned `lerp` helper. `--angle` is now derived as `headConic − HEAD` (no magic numbers).
+- Wrote `ANIMATED-PILL-BORDER.md` (repo root) — full copy-paste build recipe (mental model, geometry, both source files, tuning knobs, pitfalls). Corrected the `reference_animated_border.md` memory (it documented the old buggy quarter-circle / Y-jitter model) to point at the new guide.
+
+**Current state:** Phase 2 done and visually confirmed. The "Install" pill border has a single comet of light sweeping clockwise at constant speed (4s loop), hard front / soft tail, working at both 86px (expanded) and 70px (collapsed) via the `ResizeObserver`. `npm run build` + `npm run lint` pass clean. Phase 1 DOM and BrowserBar layout animation remain as before. No expand/collapse layout animation on BrowserWindow/ListItem/PrimaryButton yet — that's Phase 3.
+
+**Up next:**
+
+- **Phase 3: Expand/collapse layout animation** — `BrowserWindow` → `motion.div layout`; `ListItem` root → `motion.div layout`; `PrimaryButton` outer → `motion.div layout` (also handles the 86→70px width change — verify it doesn't disturb the rAF border loop); thread `layoutTransition` down from `MiniBrowser`; same `activeTransition` spring as BrowserBar.
+- **After Phase 3:** dial in springs against the full shell (width + height animating together).
+- Housekeeping: `CONIC-GRADIENT-HANDOFF.md` is now obsolete (describes the old broken state) — delete it (untracked, left in place this session).
+
+## Session 2026-06-01
+
+**Built this session:**
+
+- Fixed 7 Phase 1 DOM layout issues identified from visual review: AppIcon Competitor restructured to `container → single SVG` (clipPath + rect stroke, no intermediate div); `iconWrapper` div added for top-alignment of icon; `titleFadeOverlay` div added inside `.appTitle` with oklab white gradient; `min-width: 0` on `.appDescription` and `.appTitle` (fix for button pushed out of bounds in collapsed); `min-height: 0` on `.browserWindow` (fix for BrowserWindow not shrinking with shell in collapsed); SecondaryButton label color fixed to `var(--color-tab-label)` (#4a4d5e); button `paddingInline` for collapsed fixed to 16px in both PrimaryButton and SecondaryButton
+- Upgraded both fade overlays to oklab interpolation — `Tab.module.css` fadeOverlayGradient now uses `in oklab` + `oklch(from var(--tab-current-bg) l c h / 0)` for the transparent stop (CSS relative color syntax), replacing `transparent` (which is black at alpha 0 and causes a dark fringe in sRGB); ListItem titleFadeOverlay was already using oklab correctly
+
+**Current state:** Phase 1 DOM is complete and visually verified. Shell collapses from 552×269px to 386×156px with BrowserWindow clipping correctly to show only the first ListItem. AppIcons top-align, buttons stay in bounds, fade overlays are perceptually clean. All gradients now use oklab interpolation with correct transparent stops. No BrowserWindow/ListItem/PrimaryButton layout animation yet — Phase 3. No conic-gradient rAF animation on PrimaryButton yet — Phase 2.
+
+**Up next:**
+
+- **Phase 2: PrimaryButton conic-gradient rAF animation** — `useEffect` rAF loop driving `--angle` CSS custom property on `.inset`; `ResizeObserver` for `--x` range (wide pill compensation); no Framer Motion, pure JS + CSS custom properties (see `reference_animated_border.md` in memory)
+- **Phase 3: Expand/collapse layout animation** — `BrowserWindow` → `motion.div layout`; `ListItem` root → `motion.div layout`; `PrimaryButton` outer → `motion.div layout` (also handles 86→70px width change); thread `layoutTransition` prop down from `MiniBrowser`; same `activeTransition` spring as BrowserBar
+- **After Phase 3:** Dial in springs against the full shell (both width + height animating together)
+
+## Session 2026-05-30
+
+**Built this session:**
+
+- Added 15 new design tokens to `tokens.css` — list bg, app title/subtitle colors, badge, button colors, icon colors, app icon shadow, browser window shadow/radius
+- `AppIcon.tsx` + `AppIcon.module.css` — Smile (yellow, 56→44px) and Competitor (blue, 56→44px) icons with variant-driven sizing; inner clipping frame on Competitor
+- `icons.tsx` extended — `IconStar`, `IconDot`, `IconBuiltForShopify` added
+- `PrimaryButton.tsx` + `PrimaryButton.module.css` — "Install" pill with static conic-gradient `Inset` layer (no animation yet), 86px expanded / 70px collapsed
+- `SecondaryButton.tsx` + `SecondaryButton.module.css` — greyed-out "Install", `opacity: 0.5`, same outer structure
+- `ListItem.tsx` + `ListItem.module.css` — app row: icon + text block (name, rating, subtitle, optional Built-for-Shopify badge) + button
+- `BrowserWindow.tsx` + `BrowserWindow.module.css` — white card, `flex: 1`, `overflow: clip`, two ListItems + divider
+- `MiniBrowser.tsx` — added `SHELL_HEIGHTS` (`expanded: 269`, `collapsed: 156`, `minimized: 44`), height added to shell inline style alongside width, `<BrowserWindow />` mounted below browserBar
+- `MiniBrowser.module.css` — `.shell` gets `flex-direction: column`, `gap: 4px`, `overflow: hidden`
+
+**Current state:** Full Phase 1 DOM is built and renders. Shell now has height (FLIP will animate both width + height simultaneously). BrowserWindow (white card with two app list rows) appears below the BrowserBar. Toggling expanded ↔ collapsed changes shell from 552×269px to 386×156px — the second ListItem clips behind the shell edge in collapsed. Dev server is running at http://localhost:5175/. No layout animation on BrowserWindow children yet — Phase 3 task. No conic-gradient rAF animation on PrimaryButton yet — Phase 2 task.
+
+**Up next:**
+
+- **User: visually verify Phase 1 DOM** — check layout, spacing, sizes against Paper design; report any corrections needed
+- **Phase 2: PrimaryButton conic-gradient rAF animation** — `useEffect` rAF loop driving `--angle` CSS custom property on `.inset`; `ResizeObserver` for `--x` range (wide pill compensation); no Framer Motion, pure JS + CSS custom properties (see `reference_animated_border.md` in memory)
+- **Phase 3: Expand/collapse layout animation** — `BrowserWindow` → `motion.div layout`; `ListItem` root → `motion.div layout`; `PrimaryButton` outer → `motion.div layout` (also handles 86→70px width change); thread `layoutTransition` prop down from `MiniBrowser`; same `activeTransition` spring as BrowserBar
+- **After Phase 3:** Dial in springs against the full shell (both width + height animating together)
+
 ## Session 2026-05-27
 
 **Built this session:**

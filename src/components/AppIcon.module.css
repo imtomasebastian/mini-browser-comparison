@@ -1,0 +1,25 @@
+.smile {
+  position: relative;
+  flex-shrink: 0;
+  background-color: var(--color-icon-smile);
+  box-shadow:
+    var(--shadow-app-icon-base),
+    var(--color-icon-smile) 0px 0px 0px 1px;
+}
+
+.icon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.competitor {
+  position: relative;
+  flex-shrink: 0;
+  background-color: var(--color-icon-competitor);
+  box-shadow:
+    var(--shadow-app-icon-base),
+    var(--color-icon-competitor) 0px 0px 0px 1px;
+}

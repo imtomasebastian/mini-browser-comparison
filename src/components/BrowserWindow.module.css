@@ -1,0 +1,17 @@
+.browserWindow {
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius-browser-window);
+  background-color: var(--color-list-bg);
+  box-shadow: var(--shadow-browser-window);
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+}
+
+.divider {
+  height: 1px;
+  margin-inline: 4px;
+  background-color: var(--color-app-surface-border);
+  flex-shrink: 0;
+}
