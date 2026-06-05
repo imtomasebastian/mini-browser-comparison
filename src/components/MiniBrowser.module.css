@@ -1,6 +1,5 @@
 .shell {
   background-color: var(--color-app-surface);
-  border-radius: var(--radius-tab-bar);
   padding: 4px;
   display: flex;
   flex-direction: column;

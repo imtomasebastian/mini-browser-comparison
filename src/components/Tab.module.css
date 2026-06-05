@@ -20,9 +20,6 @@
 .tab.active {
   --tab-current-bg: var(--color-tab-bg-active);
   background-color: var(--color-tab-bg-active);
-  box-shadow:
-    #15182814 0px 1px 2px,
-    #1518280a 0px 2px 6px;
 }
 
 .tab:hover:not(.active) {

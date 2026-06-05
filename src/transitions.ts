@@ -38,6 +38,10 @@ const TRANSITION_MAP: Partial<
   'minimized->expanded': RESTORE_TRANSITION,
 }
 
+// Leave choreography (divider fade + row-2 "hint of leaving" slide/fade).
+export const LEAVE_FADE = 0.2 // seconds
+export const LEAVE_Y = 16 // px — downward drift on collapse
+
 export function getSpringSettleTime(
   transition: SpringTransition,
   threshold = 0.01

@@ -8,6 +8,7 @@ import { BrowserWindow } from './BrowserWindow'
 import type { TabVariant, SpringTransition } from '../transitions'
 import { REORDER_TRANSITION } from '../transitions'
 import styles from './MiniBrowser.module.css'
+import { RADIUS_TAB_BAR } from '../tokens'
 
 const SHELL_WIDTHS: Record<TabVariant, number> = {
   expanded: 552,
@@ -20,6 +21,10 @@ const SHELL_HEIGHTS: Record<TabVariant, number> = {
   collapsed: 156,
   minimized: 44,
 }
+
+// Mirrors the `.shell` padding in MiniBrowser.module.css. Used to derive the
+// card's content width so the leaving row can be pinned to its expanded size.
+const SHELL_PADDING = 4
 
 export function MiniBrowser() {
   const [variant, setVariant] = useState<TabVariant>('expanded')
@@ -64,7 +69,11 @@ export function MiniBrowser() {
     <motion.div
       className={styles.shell}
       layout
-      style={{ width: SHELL_WIDTHS[variant], height: SHELL_HEIGHTS[variant] }}
+      style={{
+        width: SHELL_WIDTHS[variant],
+        height: SHELL_HEIGHTS[variant],
+        borderRadius: RADIUS_TAB_BAR,
+      }}
       transition={{ layout: activeTransition }}
     >
       <motion.div
@@ -86,7 +95,11 @@ export function MiniBrowser() {
         />
         <IconButton layoutTransition={activeTransition} />
       </motion.div>
-      <BrowserWindow variant={variant} />
+      <BrowserWindow
+        variant={variant}
+        layoutTransition={activeTransition}
+        expandedCardWidth={SHELL_WIDTHS.expanded - SHELL_PADDING * 2}
+      />
     </motion.div>
   )
 }

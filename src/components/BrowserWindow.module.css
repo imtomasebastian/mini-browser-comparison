@@ -1,17 +1,27 @@
 .browserWindow {
   flex: 1;
   min-height: 0;
-  border-radius: var(--radius-browser-window);
   background-color: var(--color-list-bg);
-  box-shadow: var(--shadow-browser-window);
   overflow: clip;
   display: flex;
   flex-direction: column;
 }
 
+.dividerWrapper {
+  flex-shrink: 0;
+  margin-inline: 4px;
+}
+
 .divider {
   height: 1px;
-  margin-inline: 4px;
   background-color: var(--color-app-surface-border);
+}
+
+/* The leaving row is pinned to the expanded card width (inline) and centered so
+   the narrowing card clips it symmetrically left/right; flex-shrink:0 stops it
+   adapting to the shrinking column. Width is set inline (it's the runtime value
+   passed from the shell), everything else is static. */
+.leavingRow {
+  align-self: center;
   flex-shrink: 0;
 }

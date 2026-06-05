@@ -31,13 +31,16 @@
   --color-icon-button-icon: #686c7f;
 
   /* Shadows */
-  --shadow-tab-active: #15182814 0px 1px 2px, #1518280a 0px 2px 6px;
+  --shadow-tab-active:
+    #15182814 0px 1px 2px, #1518280a 0px 2px 6px; /* keep in sync with tokens.ts */
 
   /* Radii */
   --radius-tab: 10px;
-  --radius-tab-bar: 16px;
-  --radius-button: 8px;
-  --radius-browser-window: 12px;
+  --radius-tab-bar: 16px; /* keep in sync with tokens.ts */
+  --radius-button: 8px; /* keep in sync with tokens.ts */
+  --radius-browser-window: 12px; /* keep in sync with tokens.ts */
+  --radius-pill: 24px; /* keep in sync with tokens.ts */
+  --radius-badge: 4px; /* keep in sync with tokens.ts */
 
   /* List / content area */
   --color-list-bg: #ffffff;
@@ -47,7 +50,8 @@
   --color-star-rating: #157f3c;
   --color-badge-bg: #e0f0ff;
   --color-badge-text: #000000;
-  --shadow-browser-window: #15182814 0px 1px 2px, #1518280a 0px 2px 6px;
+  --shadow-browser-window:
+    #15182814 0px 1px 2px, #1518280a 0px 2px 6px; /* keep in sync with tokens.ts */
 
   /* Install buttons */
   --color-button-primary-bg: #f2f4ff;
@@ -57,8 +61,11 @@
   /* App icons */
   --color-icon-smile: #fcc51f;
   --color-icon-competitor: #2646e7;
-  --shadow-app-icon-base:
+  --shadow-app-icon-inner:
     #ffffff3d 0px 2px 1px -1px inset, #ffffff1f 0px 1px 2px -0.5px inset,
-    #ffffff29 0px 0.5px 0.5px inset, #ffffff29 0px 8px 24px -4px inset,
-    #15182814 0px 2px 1px -0.5px;
+    #ffffff29 0px 0.5px 0.5px inset, #ffffff29 0px 8px 24px -4px inset; /* keep in sync with tokens.ts */
+  --shadow-app-icon-outer-smile:
+    #15182814 0px 2px 1px -0.5px, #fcc51f 0px 0px 0px 1px; /* keep in sync with tokens.ts */
+  --shadow-app-icon-outer-competitor:
+    #15182814 0px 2px 1px -0.5px, #2646e7 0px 0px 0px 1px; /* keep in sync with tokens.ts */
 }

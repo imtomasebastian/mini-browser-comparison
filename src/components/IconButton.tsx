@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import type { SpringTransition } from '../transitions'
 import styles from './IconButton.module.css'
+import { RADIUS_BUTTON } from '../tokens'
 
 interface Props {
   layoutTransition?: SpringTransition
@@ -12,6 +13,7 @@ export function IconButton({ layoutTransition, onClick }: Props) {
     <motion.button
       className={styles.button}
       layout
+      style={{ borderRadius: RADIUS_BUTTON }}
       whileTap={{ scale: 0.9 }}
       transition={{ layout: layoutTransition }}
       onClick={onClick}

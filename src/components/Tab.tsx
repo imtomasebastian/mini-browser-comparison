@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import styles from './Tab.module.css'
+import { SHADOW_TAB_ACTIVE } from '../tokens'
 import { LAYOUT_TRANSITION, getSpringSettleTime } from '../transitions'
 import type { TabVariant, SpringTransition } from '../transitions'
 
@@ -44,7 +45,11 @@ export function Tab({
       onClick={onClick}
       className={tabClass}
       layout
-      style={{ width, borderRadius: 10 }}
+      style={{
+        width,
+        borderRadius: 10,
+        boxShadow: active ? SHADOW_TAB_ACTIVE : undefined,
+      }}
       transition={{ layout: layoutTransition }}
       onLayoutAnimationComplete={onTransitionComplete}
     >

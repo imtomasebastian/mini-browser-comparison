@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
-import type { TabVariant } from '../transitions'
+import { motion } from 'framer-motion'
+import type { TabVariant, SpringTransition } from '../transitions'
+import { LAYOUT_TRANSITION } from '../transitions'
 import styles from './PrimaryButton.module.css'
+import { RADIUS_PILL } from '../tokens'
 
 const WIDTHS: Record<TabVariant, number> = {
   expanded: 86,
@@ -14,13 +17,21 @@ const PADDING_INLINE: Record<TabVariant, number> = {
   minimized: 16,
 }
 
-const DURATION = 4000
+const DURATION = 3000
 
 // Gradient-space position of the comet's leading (hard) edge.
 // MUST match the leading-edge stop in PrimaryButton.module.css.
 const HEAD = 62
 
-export function PrimaryButton({ variant }: { variant: TabVariant }) {
+export function PrimaryButton({
+  variant,
+  layoutTransition = LAYOUT_TRANSITION,
+  leaving = false,
+}: {
+  variant: TabVariant
+  layoutTransition?: SpringTransition
+  leaving?: boolean
+}) {
   const insetRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -84,7 +95,14 @@ export function PrimaryButton({ variant }: { variant: TabVariant }) {
   }, [])
 
   return (
-    <div className={styles.outer} style={{ width: WIDTHS[variant] }}>
+    <motion.div
+      className={styles.outer}
+      initial={false}
+      animate={{ width: WIDTHS[variant] }}
+      layout={leaving ? false : 'position'}
+      style={{ borderRadius: RADIUS_PILL }}
+      transition={{ width: layoutTransition, layout: layoutTransition }}
+    >
       <div className={styles.inset} ref={insetRef} />
       <div
         className={styles.inner}
@@ -92,6 +110,6 @@ export function PrimaryButton({ variant }: { variant: TabVariant }) {
       >
         <span className={styles.label}>Install</span>
       </div>
-    </div>
+    </motion.div>
   )
 }

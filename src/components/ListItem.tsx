@@ -1,9 +1,12 @@
-import type { TabVariant } from '../transitions'
+import { motion } from 'framer-motion'
+import type { TabVariant, SpringTransition } from '../transitions'
+import { LAYOUT_TRANSITION } from '../transitions'
 import { AppIconSmile, AppIconCompetitor } from './AppIcon'
 import { PrimaryButton } from './PrimaryButton'
 import { SecondaryButton } from './SecondaryButton'
 import { IconStar, IconDot, IconBuiltForShopify } from './icons'
 import styles from './ListItem.module.css'
+import { RADIUS_BADGE } from '../tokens'
 
 const PADDING: Record<TabVariant, number> = {
   expanded: 24,
@@ -20,6 +23,10 @@ interface ListItemProps {
   badge?: boolean
   isPrimary: boolean
   variant: TabVariant
+  layoutTransition?: SpringTransition
+  // Leaving rows (clipped + faded on collapse) disable their internal FLIP so
+  // the parent's leave wrapper owns the only `layout` node in the subtree.
+  leaving?: boolean
 }
 
 export function ListItem({
@@ -31,21 +38,66 @@ export function ListItem({
   badge,
   isPrimary,
   variant,
+  layoutTransition = LAYOUT_TRANSITION,
+  leaving = false,
 }: ListItemProps) {
+  // Text/leaf nodes correct position only (size snaps, scale stays 1) so glyphs
+  // never distort under the column's scaleX. Leaving rows disable it entirely.
+  const posLayout = leaving ? false : 'position'
+
   return (
-    <div className={styles.listItem} style={{ padding: PADDING[variant] }}>
-      <div className={styles.iconWrapper}>
+    <motion.div
+      className={styles.listItem}
+      style={{ padding: PADDING[variant] }}
+      layout={!leaving}
+      transition={{ layout: layoutTransition }}
+    >
+      <motion.div
+        className={styles.iconWrapper}
+        layout={leaving ? false : 'position'}
+        transition={{ layout: layoutTransition }}
+      >
         {icon === 'smile' ? (
-          <AppIconSmile variant={variant} />
+          <AppIconSmile
+            variant={variant}
+            layoutTransition={layoutTransition}
+            leaving={leaving}
+          />
         ) : (
-          <AppIconCompetitor variant={variant} />
+          <AppIconCompetitor
+            variant={variant}
+            layoutTransition={layoutTransition}
+            leaving={leaving}
+          />
         )}
-      </div>
-      <div className={styles.appDescription}>
-        <div className={styles.appTitle}>
-          <span className={styles.appName}>{title}</span>
-          <div className={styles.titleFadeOverlay} />
-          <div className={styles.appSubtitle}>
+      </motion.div>
+      <motion.div
+        className={styles.appDescription}
+        layout={!leaving}
+        transition={{ layout: layoutTransition }}
+      >
+        <motion.div
+          className={styles.appTitle}
+          layout={!leaving}
+          transition={{ layout: layoutTransition }}
+        >
+          <motion.span
+            className={styles.appName}
+            layout={posLayout}
+            transition={{ layout: layoutTransition }}
+          >
+            {title}
+          </motion.span>
+          <motion.div
+            className={styles.titleFadeOverlay}
+            layout={posLayout}
+            transition={{ layout: layoutTransition }}
+          />
+          <motion.div
+            className={styles.appSubtitle}
+            layout={posLayout}
+            transition={{ layout: layoutTransition }}
+          >
             <span className={styles.subtitleText}>{rating}</span>
             <IconStar />
             <span className={styles.subtitleText}>({ratingCount})</span>
@@ -55,20 +107,33 @@ export function ListItem({
                 {item}
               </span>,
             ])}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
         {badge && (
-          <div className={styles.badge}>
+          <motion.div
+            className={styles.badge}
+            layout={posLayout}
+            style={{ borderRadius: RADIUS_BADGE }}
+            transition={{ layout: layoutTransition }}
+          >
             <IconBuiltForShopify />
             <span className={styles.badgeText}>Built for Shopify</span>
-          </div>
+          </motion.div>
         )}
-      </div>
+      </motion.div>
       {isPrimary ? (
-        <PrimaryButton variant={variant} />
+        <PrimaryButton
+          variant={variant}
+          layoutTransition={layoutTransition}
+          leaving={leaving}
+        />
       ) : (
-        <SecondaryButton variant={variant} />
+        <SecondaryButton
+          variant={variant}
+          layoutTransition={layoutTransition}
+          leaving={leaving}
+        />
       )}
-    </div>
+    </motion.div>
   )
 }

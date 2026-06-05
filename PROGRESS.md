@@ -1,5 +1,52 @@
 # PROGRESS.md
 
+## Session 2026-06-05
+
+**Built this session:**
+
+- **AppIcon box-shadow distortion fixed** — split `SHADOW_APP_ICON_SMILE` (6 layers, above `correctBoxShadow`'s 5-layer hard limit) into `SHADOW_APP_ICON_INNER` (4 inset layers) and `SHADOW_APP_ICON_OUTER_SMILE/COMPETITOR` (2 outer layers). Updated `tokens.ts` and `tokens.css`.
+- **AppIcon DOM restructured — sibling approach** — replaced the root `motion.div` wrapper with a plain `div` (`smileWrapper`/`competitorWrapper`) holding two sibling `motion.div`s: `outerShadow` (outer drop-shadow + ring) and the icon layer. Each sibling independently FLIPs 56→44, giving each its own FLIP scale ≈1.27 so `correctBoxShadow` fires correctly on both.
+- **AppIcon borderRadius transition fixed** — `correctBorderRadius` only corrects the current target value for scale distortion; it does NOT interpolate from the old value to the new one. Added `initial={{ borderRadius: radius }}` + `animate={{ borderRadius: radius }}` + `borderRadius: layoutTransition` in the transition object on both siblings so the radius smoothly interpolates 14→10 in sync with the FLIP spring. `initial` prevents mount animation.
+
+**Current state:** AppIcon Smile and Competitor both animate cleanly on expand/collapse — no shadow distortion, no borderRadius snap, no mount animation. The sibling structure gives each shadow layer its own FLIP node. `npm run build` + `npm run lint` pass clean.
+
+**Up next:**
+
+- **Clean up AppIcon naming** — `outerShadow` class shared by both icon types; consider splitting to `smileOuter`/`competitorOuter` or a shared `.iconOuter` — user deferred to a future pass
+- **Dial in springs** — now that all distortion is resolved, tune the spring values against the complete animating shell
+- **Minimized variant** — still no trigger button wired up
+
+## Session 2026-06-04 (cont.)
+
+**Built this session:**
+
+- **Framer Motion scale-correction fix — `src/tokens.ts` created.** Diagnosed that CSS variables (`var(--radius-…)`) silently break `correctBorderRadius` / `correctBoxShadow`: those functions do raw string parsing, not `getComputedStyle`. Created `tokens.ts` with raw JS constants (plain numbers for radius, fully-expanded strings for shadows). Updated 8 components (`BrowserWindow`, `MiniBrowser`, `Tab`, `AppIcon`, `IconButton`, `PrimaryButton`, `SecondaryButton`, `ListItem`) to import from `tokens.ts` and use the values in their Framer Motion `style` props. Added `/* keep in sync with tokens.ts */` comments to matching custom properties in `tokens.css`.
+- **Border-radius distortion fixed everywhere.** All `layout`-animated components now pass numeric radius values — `correctBorderRadius` works correctly.
+- **Box-shadow distortion fixed for 2-layer shadows** (`BrowserWindow`, active `Tab`). `AppIconSmile` still distorts: Framer Motion's `correctBoxShadow` has a hard limit — it skips correction for any shadow with more than 5 parsed tokens, and `SHADOW_APP_ICON_SMILE` has 6 layers.
+
+**Current state:** All border-radius distortion resolved. Box-shadow clean on the browser window frame and active tab. AppIcon Smile (Row #1) still shows box-shadow distortion during expand/collapse — a hard internal limit in `correctBoxShadow` (`>5 tokens → return original`), no fix possible within the `layout` FLIP pipeline. AppIcon Competitor (Row #2) is frozen, unaffected. `npm run build` + `npm run lint` pass clean.
+
+**Up next:**
+
+- **Fix AppIcon Smile (Row #1) box-shadow distortion** — `correctBoxShadow` skips any shadow with more than 5 parsed tokens (`if (shadow.length > 5) return original`) and there is no way to pass a 6-layer shadow that the function will accept. The animation strategy for AppIcon needs to change so that no CSS scale transform is applied and `correctBoxShadow` is never invoked.
+
+## Session 2026-06-04
+
+**Built this session:**
+
+- **Phase 3 complete — expand/collapse layout animation wired through the content subtree.** `BrowserWindow`, divider, and both `ListItem`s now FLIP on the shared `activeTransition` spring (same as the BrowserBar). Divider fades (split pattern); the leaving row gets a "hint of leaving" (opacity + 16px downward drift) with direction-aware timing (`leaveDelay = isExpanded ? max(0, settleTime − LEAVE_FADE) : 0`). Buttons animate real `width` (comet rAF untouched). Added `LEAVE_FADE`/`LEAVE_Y` to `transitions.ts`.
+- **Phase 3.1 complete — killed inner distortion + fixed the icon snap + anchored the leaving row.** Established the "two layout flavors" rule: full `layout` for structural boxes whose box/clip must track (`.listItem`, `.appDescription`, `.appTitle`) + the square icon (uniform scale); `layout="position"` for text/leaf nodes + buttons (scale stays 1, so glyphs never squish and real-width drives the comet without fighting). The Smile **icon square** now owns its own `layout` (uniform 56→44, no more height snap); `.iconWrapper` dropped to position-only. `.appName` lost `align-self: stretch` → constant content-width like Tab's `.label`.
+- **Leaving (Competitor) row now exits instead of reflowing** — frozen `variant="expanded"`, pinned to `expandedCardWidth` (544 = shell 552 − padding 8), `align-self: center`, leave wrapper `layout="position"`. The narrowing card clips it evenly left/right/bottom ("window closing over static content"); no icon pop at t=0.
+
+**Current state:** Full content area animates on collapse/expand on the shared spring. Row 1 reflows crisply (padding 24→20, Install button 86→70, icon 56→44 uniform, text/badge undistorted); the divider fades; Row 2 fades + drifts and is clipped as a frozen snapshot. `npm run build` + `npm run lint` pass clean. Awaiting the user's visual verification pass (Row-1 text sharpness, Install comet at-rest + during-toggle, icon uniformity, Competitor clip symmetry). One known visual gap remains: Framer auto-corrects `border-radius` during layout, but it can distort mid-animation; box-shadow may distort similarly — not yet addressed.
+
+**Up next:**
+
+- **Fix border-radius distortion** during the layout animation (AppIcon square 14→10, `.browserWindow` radius, button pills) — verify Framer's built-in `borderRadius` correction is actually engaged everywhere, and counter-scale or restructure where it isn't.
+- **Possibly fix box-shadow distortion** — the `.browserWindow` and AppIcon shadows ride the parent `scale` and will smear/stretch during the FLIP; investigate whether to lift shadows onto a non-scaling layer or accept the transient.
+- **After that:** dial in springs against the full animating shell (width + height + content together).
+- Housekeeping: `CONIC-GRADIENT-HANDOFF.md` (untracked, obsolete) still pending deletion.
+
 ## Session 2026-06-01 (cont.)
 
 **Built this session:**

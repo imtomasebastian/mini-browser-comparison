@@ -58,8 +58,8 @@
   font-weight: 550;
   color: var(--color-app-title);
   white-space: nowrap;
-  overflow: clip;
-  align-self: stretch;
+  /* Constant content-width like Tab's .label — .appTitle's overflow:clip +
+     .titleFadeOverlay do the hiding. Keeps layout="position" a pure translate. */
   text-align: left;
 }
 
@@ -86,7 +86,6 @@
   align-items: center;
   gap: 4px;
   background-color: var(--color-badge-bg);
-  border-radius: 4px;
   height: 20px;
   padding-inline: 6px;
   flex-shrink: 0;
